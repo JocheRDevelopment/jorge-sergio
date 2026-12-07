@@ -86,7 +86,7 @@ El prospecto se enfría, deja de contestar o aplaza sin rumbo. **Causa real:** l
 No puedes corregir una junta culpando al mercado ni bajando tu propuesta para que quepa a la fuerza. Cuando el control se pierde, el camino está en ajustar el paso previo:
 
 1. **Vuelve al impacto antes de revisar cifras.** Si el tema del precio aparece demasiado pronto, detén la defensa automática, valida con serenidad y regresa al problema y al costo de quedarse exactamente como está.
-2. **Nombra la evasiva sin confrontación ni rodeos.** Aclara qué falta para tomar una decisión y define con calma si corresponde un acuerdo concreto con fecha o un descarte limpio. Un "no" claro también te devuelve tiempo.
+2. **Nombra la evasiva sin confrontación ni rodeos.** Aclara qué falta para tomar una decisión y define con calma si corresponde un acuerdo concreto con fecha o un [descarte limpio](/blog/ventas/pipeline-de-ventas/#binario). Un "no" claro también te devuelve tiempo.
 3. **Cierra el ciclo con un compromiso verificable.** Al terminar la junta, deja establecida una siguiente acción con fecha y hora definidas —o asume que no hay paso siguiente— en lugar de quedar a merced de un correo o de que el prospecto te busque.
 
 Estos ajustes encajan dentro de un [proceso de ventas en 7 etapas](/blog/ventas/proceso-de-ventas/): la mayoría de las objeciones en la etapa de cierre se originan en un diagnóstico incompleto al inicio.
