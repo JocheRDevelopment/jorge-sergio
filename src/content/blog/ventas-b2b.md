@@ -4,6 +4,7 @@ seoTitle: "Ventas B2B: por qué una PYME frena la decisión de compra"
 description: "Qué son las ventas B2B y por qué una PYME pone en pausa una propuesta comercial sólida. 3 ajustes para destrabar la decisión esta misma semana."
 summary: "Por qué una PYME frena una decisión comercial cuando todo parecía encajar, y 3 ajustes para recuperar el rumbo en tus ventas B2B."
 pubDate: 2026-12-07
+updatedDate: 2026-12-07
 pillar: "ventas"
 keyword: "ventas b2b"
 cta: "comercial"
@@ -99,7 +100,7 @@ Un [proceso de ventas](/blog/ventas/proceso-de-ventas/) bien definido no acorta 
 Si diriges una PYME o lideras un equipo comercial, puedes aplicar tres ajustes sencillos esta misma semana:
 
 1. **Mide primero el impacto real de no actuar** antes de poner cualquier cifra sobre la mesa.
-2. **Acuerda un paso concreto y un horario claro** cada vez que compartas información o una propuesta comercial, en lugar de dejar propuestas sueltas sin seguimiento.
+2. **Acuerda [un paso concreto y un horario claro](/blog/ventas/pipeline-de-ventas/#binario)** cada vez que compartas información o una propuesta comercial, en lugar de dejar propuestas sueltas sin seguimiento.
 3. **Suma a las personas clave que participan en la decisión** para que todos escuchen la misma información de primera mano.
 
 ## Claridad para planear, orden para avanzar

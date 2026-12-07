@@ -162,6 +162,8 @@ Se usan como sinónimos, pero no son lo mismo:
 
 Un buen proceso de ventas **acorta el ciclo de ventas** y hace que el **embudo** sea predecible.
 
+Un embudo lleno no siempre es un embudo sano: así se detecta un [pipeline de ventas inflado](/blog/ventas/pipeline-de-ventas/).
+
 ## Proceso de ventas B2B: qué cambia
 
 En el proceso de ventas B2B (de empresa a empresa) las etapas son las mismas, pero hay tres diferencias importantes:
