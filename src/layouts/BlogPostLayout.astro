@@ -13,7 +13,7 @@ interface Props {
   post: Post;
 }
 const { post } = Astro.props;
-const { title, seoTitle, description, pubDate, updatedDate, pillar, cta, ctaSubhead, heroImage, heroImageAlt, faqs } =
+const { title, seoTitle, description, pubDate, updatedDate, pillar, cta, ctaSubhead, ctaNote, heroImage, heroImageAlt, faqs } =
   post.data;
 
 const ogImage = heroImage
@@ -102,5 +102,11 @@ const ctaCopy = {
 
   {faqs?.length ? <FaqAccordion entries={faqs} title="Preguntas frecuentes" /> : null}
 
-  <FinalCtaBand title={ctaCopy.title} subhead={ctaSubhead ?? ctaCopy.subhead} ctaLabel={ctaCopy.title} ctaHref="/agenda/" />
+  <FinalCtaBand
+    title={ctaCopy.title}
+    subhead={ctaSubhead ?? ctaCopy.subhead}
+    note={ctaNote}
+    ctaLabel={ctaCopy.title}
+    ctaHref="/agenda/"
+  />
 </BaseLayout>

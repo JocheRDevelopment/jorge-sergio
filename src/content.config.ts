@@ -45,6 +45,9 @@ const blog = defineCollection({
       cta: z.enum(['patrimonial', 'comercial']),
       // Reemplaza el subtítulo estándar de la banda de CTA final.
       ctaSubhead: z.string().optional(),
+      // Nota breve debajo del botón de la banda final. Tanto ctaSubhead como
+      // ctaNote aceptan enlaces inline con sintaxis Markdown: [texto](url).
+      ctaNote: z.string().optional(),
       // JSON-LD: temas del artículo (BlogPosting.about) y del autor (Person.knowsAbout).
       about: z.array(z.string()).optional(),
       knowsAbout: z.array(z.string()).optional(),

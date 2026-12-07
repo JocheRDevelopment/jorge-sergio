@@ -4,20 +4,65 @@ import TrustStrip from '../sections/TrustStrip.astro';
 
 interface Props {
   title: string;
+  /** Acepta enlaces inline con sintaxis Markdown: [texto](url). */
   subhead: string;
   ctaLabel: string;
   ctaHref: string;
+  /** Nota opcional debajo del botón; acepta enlaces inline [texto](url). */
+  note?: string;
 }
-const { title, subhead, ctaLabel, ctaHref } = Astro.props;
+const { title, subhead, ctaLabel, ctaHref, note } = Astro.props;
+
+/** Parte el texto en segmentos de texto y enlaces `[texto](url)`. */
+function inlineLinks(text: string) {
+  const parts: { text: string; href?: string; external?: boolean }[] = [];
+  let last = 0;
+  for (const m of text.matchAll(/\[([^\]]+)\]\(([^)\s]+)\)/g)) {
+    if (m.index > last) parts.push({ text: text.slice(last, m.index) });
+    parts.push({ text: m[1], href: m[2], external: /^https?:\/\//i.test(m[2]) });
+    last = m.index + m[0].length;
+  }
+  if (last < text.length) parts.push({ text: text.slice(last) });
+  return parts;
+}
+
+const linkClass = 'text-gold-300 underline underline-offset-2 hover:text-gold-500';
 ---
 
 <section class="bg-gradient-to-br from-navy-900 to-navy-700 px-6 py-20 text-center md:px-16">
   <h2 class="mx-auto mb-4 max-w-[640px] font-serif text-[28px] font-semibold text-bone-50 md:text-[34px]">
     {title}
   </h2>
-  <p class="mx-auto mb-9 max-w-[560px] text-[16px] text-slate-400">{subhead}</p>
+  <p class="mx-auto mb-9 max-w-[560px] text-[16px] text-slate-400">
+    {
+      inlineLinks(subhead).map((p) =>
+        p.href ? (
+          <a href={p.href} class={linkClass} {...(p.external ? { target: '_blank', rel: 'noopener' } : {})}>
+            {p.text}
+          </a>
+        ) : (
+          p.text
+        )
+      )
+    }
+  </p>
   <PrimaryCta href={ctaHref} variant="gold" size="lg">{ctaLabel}</PrimaryCta>
   <div class="mt-9">
     <TrustStrip />
   </div>
+  {
+    note && (
+      <p class="mx-auto mt-9 max-w-[560px] text-[14px] text-slate-400">
+        {inlineLinks(note).map((p) =>
+          p.href ? (
+            <a href={p.href} class={linkClass} {...(p.external ? { target: '_blank', rel: 'noopener' } : {})}>
+              {p.text}
+            </a>
+          ) : (
+            p.text
+          )
+        )}
+      </p>
+    )
+  }
 </section>

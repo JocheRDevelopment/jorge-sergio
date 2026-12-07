@@ -4,6 +4,7 @@ seoTitle: "Manejo de objeciones en ventas: cómo recuperar el cierre"
 description: '"Está caro", "déjame pensarlo", "mándamelo por correo": por qué se cae una junta de ventas y 3 ajustes para recuperar el control antes del cierre.'
 summary: "Por qué se cae una junta de ventas por comisión y cómo recuperar el control en el precio, la evasiva y el seguimiento."
 pubDate: 2026-12-07
+updatedDate: 2026-12-07
 pillar: "ventas"
 keyword: "manejo de objeciones"
 cta: "comercial"
@@ -74,7 +75,7 @@ El prospecto se enfría, deja de contestar o aplaza sin rumbo. **Causa real:** l
 | "Lo vi más barato" | Está comparando precio, no alcance | Compara lo que incluye cada opción y qué problema resuelve |
 | "Mándamelo por correo" | Salida cómoda, sin urgencia | *"Con gusto. ¿Qué vas a revisar para decidir? Agendemos 15 minutos el jueves para verlo juntos."* |
 | "Déjame pensarlo" | Hay una duda que no se ha dicho | *"¿Qué parte quieres pensar: la solución, el momento o la inversión?"* |
-| "Lo platico con alguien más" | El decisor no se mapeó | *"¿Quién más participa en la decisión? ¿Te parece si lo vemos juntos los tres?"* |
+| "Lo platico con alguien más" | El decisor no se mapeó | *"¿Quién más participa en la decisión? ¿Te parece si lo vemos juntos los tres?"* Si es una empresa, revisa cómo mapear a los decisores en [ventas B2B](/blog/ventas/ventas-b2b/#decisores). |
 | No contesta después de la junta | No se pactó un siguiente paso | Prevención: no termines una junta sin fecha y hora para la siguiente acción |
 
 > **¿Tus juntas se están cayendo en el precio, la evasiva o el seguimiento?** En 25 minutos revisamos tu caso y detectamos en qué paso se está perdiendo el control.
