@@ -98,8 +98,10 @@ export function blogPostingSchema(post: Post, imageURL: string) {
       name: AUTHOR.fullName,
       url: `${SITE_URL}${AUTHOR.path}`,
       jobTitle: AUTHOR.jobTitle,
+      ...(post.data.knowsAbout?.length ? { knowsAbout: post.data.knowsAbout } : {}),
       ...(AUTHOR.sameAs.length ? { sameAs: AUTHOR.sameAs } : {}),
     },
+    ...(post.data.about?.length ? { about: post.data.about.map((name) => ({ '@type': 'Thing', name })) } : {}),
     publisher: { '@id': `${SITE_URL}/#organization`, name: SITE_NAME },
   };
 }

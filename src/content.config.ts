@@ -33,12 +33,21 @@ const blog = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: z.string(),
+      // <title>/og:title cuando difiere del H1 (`title`). Opcional.
+      seoTitle: z.string().max(60).optional(),
       description: z.string().max(160),
+      // Resumen de la tarjeta en /blog/ y en el pilar. Si falta, se usa `description`.
+      summary: z.string().optional(),
       pubDate: z.coerce.date(),
       updatedDate: z.coerce.date().optional(),
       pillar: z.enum(['retiro', 'finanzas', 'ventas', 'coaching']),
       keyword: z.string(),
       cta: z.enum(['patrimonial', 'comercial']),
+      // Reemplaza el subtítulo estándar de la banda de CTA final.
+      ctaSubhead: z.string().optional(),
+      // JSON-LD: temas del artículo (BlogPosting.about) y del autor (Person.knowsAbout).
+      about: z.array(z.string()).optional(),
+      knowsAbout: z.array(z.string()).optional(),
       heroImage: image().optional(),
       heroImageAlt: z.string().optional(),
       faqs: z.array(z.object({ question: z.string(), answer: z.string() })).optional(),

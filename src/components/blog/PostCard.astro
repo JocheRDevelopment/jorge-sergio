@@ -44,7 +44,7 @@ const { heroImage } = post.data;
         {post.data.title}
       </a>
     </h2>
-    <p class="mb-5 text-[14.5px] leading-[1.7] text-ink-800">{post.data.description}</p>
+    <p class="mb-5 text-[14.5px] leading-[1.7] text-ink-800">{post.data.summary ?? post.data.description}</p>
     <time datetime={post.data.pubDate.toISOString()} class="mt-auto text-[12.5px] text-slate-500">
       {formatDate(post.data.pubDate)}
     </time>
