@@ -172,6 +172,8 @@ En el proceso de ventas B2B (de empresa a empresa) las etapas son las mismas, pe
 
 Por eso en B2B el diagnóstico y el seguimiento suelen definir quién gana la cuenta.
 
+Si tus prospectos son empresas y la decisión se frena en la mesa, lee [qué pasa cuando una PYME frena una decisión en ventas B2B](/blog/ventas/ventas-b2b/).
+
 ## Cómo implementar un proceso de ventas en tu empresa
 
 1. **Documenta cómo vende hoy tu mejor vendedor.** Ese es el punto de partida, no una plantilla genérica.
