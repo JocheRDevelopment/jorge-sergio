@@ -13,7 +13,8 @@ interface Props {
   post: Post;
 }
 const { post } = Astro.props;
-const { title, description, pubDate, updatedDate, pillar, cta, heroImage, heroImageAlt, faqs } = post.data;
+const { title, seoTitle, description, pubDate, updatedDate, pillar, cta, ctaSubhead, heroImage, heroImageAlt, faqs } =
+  post.data;
 
 const ogImage = heroImage
   ? (await getImage({ src: heroImage, width: 1200, height: 630, format: 'jpg' })).src
@@ -47,7 +48,7 @@ const ctaCopy = {
 
 {/* Sin " | marca": con SITE_NAME el <title> de los artículos pasaría de 60 caracteres. */}
 <BaseLayout
-  title={title}
+  title={seoTitle ?? title}
   description={description}
   image={ogImage}
   imageAlt={heroImage ? (heroImageAlt ?? title) : undefined}
@@ -101,5 +102,5 @@ const ctaCopy = {
 
   {faqs?.length ? <FaqAccordion entries={faqs} title="Preguntas frecuentes" /> : null}
 
-  <FinalCtaBand title={ctaCopy.title} subhead={ctaCopy.subhead} ctaLabel={ctaCopy.title} ctaHref="/agenda/" />
+  <FinalCtaBand title={ctaCopy.title} subhead={ctaSubhead ?? ctaCopy.subhead} ctaLabel={ctaCopy.title} ctaHref="/agenda/" />
 </BaseLayout>
