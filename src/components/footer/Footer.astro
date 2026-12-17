@@ -1,6 +1,7 @@
 ---
 import LogoStrip from '../sections/LogoStrip.astro';
 import { NAV_LINKS } from '../../config/site';
+import { CURSO, cursoUrl } from '../../config/curso';
 
 const links = NAV_LINKS;
 const year = new Date().getFullYear();
@@ -18,6 +19,9 @@ const year = new Date().getFullYear();
         ))
       }
       <a href="/simulador-ppr/" class="text-[13.5px] text-slate-500 hover:text-gold-300">Simulador PPR</a>
+      <a href={cursoUrl('footer')} data-curso-ubicacion="footer" class="text-[13.5px] text-slate-500 hover:text-gold-300">
+        Curso {CURSO.nombre}
+      </a>
       <a href="/agenda/" class="text-[13.5px] text-slate-500 hover:text-gold-300">Agenda tu sesión</a>
       <a href="/aviso-de-privacidad/" class="text-[13.5px] text-slate-500 hover:text-gold-300">Aviso de Privacidad</a>
     </div>

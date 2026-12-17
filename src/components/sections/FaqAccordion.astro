@@ -1,7 +1,11 @@
 ---
+import { CURSO, cursoUrl } from '../../config/curso';
+
 interface Entry {
   question: string;
   answer: string;
+  /** utm_content del link al curso que se muestra debajo de la respuesta. */
+  cursoUtm?: string;
 }
 interface Props {
   entries: Entry[];
@@ -36,6 +40,17 @@ const bodyColor = theme === 'dark' ? 'text-slate-400' : 'text-ink-800';
               </span>
             </summary>
             <p class:list={['pb-5 text-[14.5px] leading-[1.7]', bodyColor]}>{e.answer}</p>
+            {e.cursoUtm && (
+              <p class="-mt-2 pb-5">
+                <a
+                  href={cursoUrl(e.cursoUtm)}
+                  data-curso-ubicacion={e.cursoUtm}
+                  class="inline-flex min-h-[44px] items-center text-[14.5px] font-semibold text-gold-500 hover:text-gold-300"
+                >
+                  Ver el curso {CURSO.nombre} &rarr;
+                </a>
+              </p>
+            )}
           </details>
         ))
       }

@@ -9,6 +9,7 @@ import StatBlock from '../../components/sections/StatBlock.astro';
 // import Testimonios from '../../components/sections/Testimonios.astro';
 import FaqAccordion from '../../components/sections/FaqAccordion.astro';
 import FinalCtaBand from '../../components/cta/FinalCtaBand.astro';
+import CursoVendedoresCTA from '../../components/curso/CursoVendedoresCTA.astro';
 import { getFaqForPage, faqSchema } from '../../lib/faq';
 import { breadcrumbSchema } from '../../lib/schema';
 import { SITE_NAME } from '../../config/site';
@@ -159,6 +160,16 @@ const jsonLd = [
     */}
 
     <FaqAccordion entries={faqEntries} title="Preguntas frecuentes sobre CMV" />
+
+    <section class="bg-bone-50 px-6 py-16 md:px-16 md:py-20">
+      <div class="mx-auto max-w-[760px]">
+        <CursoVendedoresCTA
+          variant="compact"
+          utmContent="coaching-de-ventas"
+          heading="¿No eres dueño de empresa, sino vendedor? Empieza por aquí."
+        />
+      </div>
+    </section>
 
     <FinalCtaBand
       title="Tu equipo puede seguir vendiendo por suerte, o puede seguir un sistema"

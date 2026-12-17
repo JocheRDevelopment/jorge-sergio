@@ -7,9 +7,11 @@ interface Props {
   variant?: 'gold' | 'navy' | 'outline';
   class?: string;
   size?: 'md' | 'lg';
+  /** Atributos extra del <a> (p. ej. data-curso-ubicacion). */
+  [attr: `data-${string}`]: string | undefined;
 }
 
-const { href, variant = 'gold', class: className = '', size = 'md' } = Astro.props;
+const { href, variant = 'gold', class: className = '', size = 'md', ...attrs } = Astro.props;
 
 const base =
   'inline-flex items-center justify-center rounded-[3px] font-semibold transition-colors duration-150 min-h-[48px]';
@@ -27,6 +29,6 @@ const variants = {
 };
 ---
 
-<a href={href} class:list={[base, sizes[size], variants[variant], className]}>
+<a href={href} class:list={[base, sizes[size], variants[variant], className]} {...attrs}>
   <slot />
 </a>

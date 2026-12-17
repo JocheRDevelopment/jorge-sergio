@@ -5,6 +5,7 @@ import Breadcrumbs from '../components/blog/Breadcrumbs.astro';
 import AuthorBox from '../components/blog/AuthorBox.astro';
 import FaqAccordion from '../components/sections/FaqAccordion.astro';
 import FinalCtaBand from '../components/cta/FinalCtaBand.astro';
+import CursoVendedoresCTA from '../components/curso/CursoVendedoresCTA.astro';
 import { breadcrumbSchema } from '../lib/schema';
 import { faqSchema } from '../lib/faq';
 import { DISCLAIMER_PILLARS, PILLARS, blogPostingSchema, pillarPath, postPath, type Post } from '../lib/blog';
@@ -101,6 +102,15 @@ const ctaCopy = {
   </article>
 
   {faqs?.length ? <FaqAccordion entries={faqs} title="Preguntas frecuentes" /> : null}
+
+  {/* Curso para vendedores a comisión: solo en el pilar ventas, antes de la banda de agenda. */}
+  {
+    pillar === 'ventas' && (
+      <div class="mx-auto max-w-[720px] px-6 pb-20 md:px-0">
+        <CursoVendedoresCTA variant="compact" utmContent={`blog-${post.id}`} />
+      </div>
+    )
+  }
 
   <FinalCtaBand
     title={ctaCopy.title}
