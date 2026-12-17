@@ -1,5 +1,6 @@
 ---
 import { NAV_LINKS } from '../../config/site';
+import { CURSO_SECCION_HREF } from '../../config/curso';
 import PrimaryCta from '../cta/PrimaryCta.astro';
 import GiftNavLink from './GiftNavLink.astro';
 
@@ -9,7 +10,13 @@ interface Props {
 }
 
 const { ctaHref = '/agenda/' } = Astro.props;
-const links = NAV_LINKS;
+// "Curso para vendedores" solo va en el menú (el footer lleva su propio link
+// directo al curso), por eso no está en NAV_LINKS.
+const links = [
+  ...NAV_LINKS.slice(0, 2),
+  { href: CURSO_SECCION_HREF, label: 'Curso para vendedores' },
+  ...NAV_LINKS.slice(2),
+];
 ---
 
 <header
@@ -27,7 +34,9 @@ const links = NAV_LINKS;
     </a>
 
     <div class="hidden items-center gap-6 xl:flex min-[1400px]:gap-9">
-      <GiftNavLink />
+      {/* 1280–1399 px: cajita sola, para que quepa "Curso para vendedores" sin apretar el CTA. */}
+      <span class="inline-flex min-[1400px]:hidden"><GiftNavLink variant="compact" /></span>
+      <span class="hidden min-[1400px]:inline-flex"><GiftNavLink /></span>
       {
         links.map((link) => (
           <a

@@ -8,6 +8,7 @@ import Historia from '../components/sections/Historia.astro';
 // import Testimonios from '../components/sections/Testimonios.astro';
 import FaqAccordion from '../components/sections/FaqAccordion.astro';
 import CalEmbed from '../components/cal/CalEmbed.astro';
+import CursoVendedoresCTA from '../components/curso/CursoVendedoresCTA.astro';
 import { getFaqForPage, faqSchema } from '../lib/faq';
 
 const faqEntries = await getFaqForPage('home');
@@ -24,11 +25,14 @@ const description =
     subhead="Coaching empresarial para equipos de venta y un plan personal de retiro (PPR) construido a tu medida — con un método, no con motivación de pizarrón."
     ctaPrimary={{ label: 'Agendar Diagnóstico Comercial (Empresas)', href: '#agenda' }}
     ctaSecondary={{ label: 'Planear mi Retiro Financiero (Personal)', href: '#agenda' }}
+    footnote={{ label: '¿Eres vendedor a comisión? Haz el diagnóstico gratis de tu última cita ↓', href: '#vendedores' }}
   />
 
   <SocialProof />
 
   <Pillars />
+
+  <CursoVendedoresCTA variant="full" utmContent="home-seccion-directo" />
 
   <Historia variant="teaser" />
 

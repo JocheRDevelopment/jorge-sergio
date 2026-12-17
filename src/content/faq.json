@@ -30,6 +30,13 @@
     "answer": "Con ambos. La experiencia de Jorge Sergio viene de formar equipos comerciales dentro de organizaciones grandes (Coca-Cola, Cervecería Cuauhtémoc, entre otras), pero el método CMV está diseñado para implementarse en equipos de cualquier tamaño, incluyendo PyMEs con dos o tres vendedores."
   },
   {
+    "id": "home-vendedor-comision",
+    "page": "home",
+    "question": "Soy vendedor a comisión, no dueño de empresa. ¿Hay algo para mí?",
+    "answer": "Sí. El curso Vendes o te Venden está hecho para asesores de seguros, autos, bienes raíces y cualquier vendedor que gana por comisión. Son 30 días de práctica en tus citas reales, por un pago único de US$19 y con garantía de 7 días.",
+    "cursoUtm": "home-faq"
+  },
+  {
     "id": "cmv-que-es",
     "page": "cmv",
     "question": "¿Qué es el método CMV?",

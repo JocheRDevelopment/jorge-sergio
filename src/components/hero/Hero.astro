@@ -13,9 +13,11 @@ interface Props {
   subhead: string;
   ctaPrimary: Cta;
   ctaSecondary: Cta;
+  /** Link de texto opcional debajo de los botones (p. ej. a #vendedores). */
+  footnote?: Cta;
 }
 
-const { eyebrow, headline, subhead, ctaPrimary, ctaSecondary } = Astro.props;
+const { eyebrow, headline, subhead, ctaPrimary, ctaSecondary, footnote } = Astro.props;
 ---
 
 <section
@@ -44,6 +46,16 @@ const { eyebrow, headline, subhead, ctaPrimary, ctaSecondary } = Astro.props;
       <PrimaryCta href={ctaPrimary.href} variant="gold" size="lg">{ctaPrimary.label}</PrimaryCta>
       <PrimaryCta href={ctaSecondary.href} variant="outline" size="lg">{ctaSecondary.label}</PrimaryCta>
     </div>
+    {
+      footnote && (
+        <a
+          href={footnote.href}
+          class="mt-6 inline-flex min-h-[44px] items-center text-[14.5px] text-slate-300 underline decoration-gold-500/60 underline-offset-4 hover:text-gold-300"
+        >
+          {footnote.label}
+        </a>
+      )
+    }
   </div>
 
   <div class="relative z-10">

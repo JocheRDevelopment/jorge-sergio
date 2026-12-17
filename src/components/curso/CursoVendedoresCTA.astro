@@ -1,0 +1,150 @@
+---
+// CTA del curso "Vendes o te Venden" para vendedores a comisión.
+//  - full: sección completa de la home (#vendedores) con el mini-diagnóstico.
+//  - compact: tarjeta para /coaching-de-ventas/ y artículos de ventas del blog.
+// Todos los links al curso abren en la misma pestaña y llevan
+// data-curso-ubicacion (el listener de BaseLayout dispara curso_click).
+import PrimaryCta from '../cta/PrimaryCta.astro';
+import DiagnosticoCita from './DiagnosticoCita.tsx';
+import { CURSO, CURSO_PRECIO, cursoUrl } from '../../config/curso';
+
+interface Props {
+  variant?: 'full' | 'compact';
+  /** utm_content del CTA al curso: botón (compact) o link directo bajo el diagnóstico (full). Los resultados del quiz usan quiz-{causa}. */
+  utmContent: string;
+  /** Solo compact: encabezado opcional arriba de la tarjeta. */
+  heading?: string;
+}
+
+const { variant = 'compact', utmContent, heading } = Astro.props;
+
+const dolores = [
+  { icono: 'precio', texto: 'Te sueltan “está caro” y ofreces descuento antes de que te lo pidan.' },
+  { icono: 'info', texto: 'Te dicen “mándame la información”, mandas el PDF y nunca contestan.' },
+  { icono: 'fecha', texto: 'Sales con un “yo te aviso”: sin fecha, sin acuerdo y sin descarte.' },
+] as const;
+
+const TitleTag = heading ? 'h3' : 'h2';
+---
+
+{
+  variant === 'compact' ? (
+    <div>
+      {heading && (
+        <h2 class="mb-5 font-serif text-[22px] font-semibold leading-[1.3] text-navy-800 md:text-[26px]">{heading}</h2>
+      )}
+      <aside
+        aria-label={`Curso ${CURSO.nombre}`}
+        class="rounded-[4px] border border-line-200 border-t-4 border-t-gold-500 bg-white p-7 md:p-9"
+      >
+        <p class="mb-3 text-[12px] font-bold uppercase tracking-[1.2px] text-gold-500">¿Vendes a comisión?</p>
+        <TitleTag class="mb-3 font-serif text-[22px] font-semibold leading-[1.3] text-navy-800 md:text-[26px]">
+          Deja de perder citas por el “está caro”
+        </TitleTag>
+        <p class="mb-6 text-[15.5px] leading-[1.7] text-ink-800">
+          En 30 días de práctica en campo detectas dónde se te cae la cita y la ajustas. Cada cita termina en acuerdo o
+          en descarte claro.
+        </p>
+        <PrimaryCta href={cursoUrl(utmContent)} variant="gold" class="w-full sm:w-auto" data-curso-ubicacion={utmContent}>
+          Ver el curso {CURSO.nombre} &rarr;
+        </PrimaryCta>
+        <p class="mt-3 text-[13px] leading-[1.6] text-ink-700">
+          Pago único {CURSO_PRECIO} · Garantía de {CURSO.garantiaDias} días · Acceso inmediato desde tu celular
+        </p>
+      </aside>
+    </div>
+  ) : (
+    <section id="vendedores" class="border-t border-line-200 bg-white px-6 py-20 md:px-16 md:py-[100px]">
+      <div class="mx-auto mb-12 max-w-[760px] text-center">
+        <p class="mb-3.5 text-[13px] font-semibold uppercase tracking-[1.4px] text-gold-500">
+          Para vendedores que ganan por comisión
+        </p>
+        <h2 class="mb-5 font-serif text-[28px] font-semibold leading-[1.25] text-navy-800 md:text-[36px]">
+          Si vendes todos los días y no controlas cuándo se cae el negocio
+        </h2>
+        <p class="text-[16.5px] leading-[1.7] text-ink-800 md:text-[17.5px]">
+          El negocio no se cae por falta de información. Se cae en el momento exacto en que dejas de conducir la
+          conversación.
+        </p>
+      </div>
+
+      <ul class="mx-auto mb-14 grid max-w-[1100px] gap-4 md:grid-cols-3 md:gap-6">
+        {
+          dolores.map((d) => (
+            <li class="flex gap-4 rounded-[4px] border border-line-200 bg-bone-50 p-5 md:p-6">
+              <span
+                class="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-gold-500/50 bg-white text-gold-500"
+                aria-hidden="true"
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  {d.icono === 'precio' && (
+                    <>
+                      <path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z" />
+                      <circle cx="7.5" cy="7.5" r="1.5" />
+                    </>
+                  )}
+                  {d.icono === 'info' && (
+                    <>
+                      <path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z" />
+                      <path d="M14 3v6h6M8 13h8M8 17h5" />
+                    </>
+                  )}
+                  {d.icono === 'fecha' && (
+                    <>
+                      <rect x="3" y="5" width="18" height="16" rx="2" />
+                      <path d="M3 10h18M8 3v4M16 3v4M10 14l4 4M14 14l-4 4" />
+                    </>
+                  )}
+                </svg>
+              </span>
+              <p class="text-[15px] leading-[1.6] text-ink-900">{d.texto}</p>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="mx-auto max-w-[760px]">
+        <div class="mb-6 text-center">
+          <h3 class="font-serif text-[24px] font-semibold text-navy-800 md:text-[30px]">
+            ¿Dónde se te cayó tu última cita?
+          </h3>
+          <p class="mt-2 text-[15px] text-ink-700">3 preguntas. Sin registro. El resultado sale aquí mismo.</p>
+        </div>
+
+        <DiagnosticoCita client:visible />
+
+        <p class="mt-8 text-center text-[13.5px] leading-[1.7] text-slate-600">
+          40 años en ventas · Miles de vendedores capacitados · Formó equipos en Coca-Cola, Cervecería Cuauhtémoc y GNP
+        </p>
+
+        {/* Testimonios de vendedores: pendiente. Agregar solo con testimonios reales autorizados (nombre, giro, resultado). */}
+
+        <div class="mt-10 flex flex-col items-center gap-5 rounded-[4px] bg-navy-800 p-6 text-center sm:flex-row sm:text-left md:p-8">
+          <div
+            class="grid h-[84px] w-[84px] shrink-0 place-items-center rounded-full border-2 border-dashed border-gold-500 text-gold-300"
+            aria-hidden="true"
+          >
+            <div class="leading-none">
+              <div class="font-serif text-[30px] font-bold">{CURSO.garantiaDias}</div>
+              <div class="mt-1 text-[10px] font-bold uppercase tracking-[1px]">días</div>
+            </div>
+          </div>
+          <p class="text-[15.5px] leading-[1.65] text-slate-300">
+            <strong class="font-semibold text-bone-50">Pruébalo {CURSO.garantiaDias} días.</strong> Si no ves dónde se
+            te cae el negocio, te devolvemos tu dinero completo. Sin explicaciones.
+          </p>
+        </div>
+
+        <div class="mt-8 text-center">
+          <a
+            href={cursoUrl(utmContent)}
+            data-curso-ubicacion={utmContent}
+            class="inline-flex min-h-[44px] items-center text-[15px] font-semibold text-navy-800 underline decoration-gold-500 decoration-2 underline-offset-4 hover:text-navy-600"
+          >
+            Ver el curso completo &rarr;
+          </a>
+        </div>
+      </div>
+    </section>
+  )
+}

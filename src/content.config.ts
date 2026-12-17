@@ -22,6 +22,9 @@ const faq = defineCollection({
     page: z.enum(['home', 'cmv', 'ppr', 'simulador']),
     question: z.string(),
     answer: z.string(),
+    // utm_content: si existe, debajo de la respuesta se muestra un link al
+    // curso "Vendes o te Venden" (src/config/curso.ts). No entra al JSON-LD.
+    cursoUtm: z.string().optional(),
   }),
 });
 

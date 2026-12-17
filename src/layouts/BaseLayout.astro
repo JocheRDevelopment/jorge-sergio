@@ -70,5 +70,14 @@ const {
     </main>
     <Footer />
     {stickyCta && <StickyMobileCta />}
+    <script>
+      // curso_click para cualquier link al curso "Vendes o te Venden" (menú,
+      // footer, FAQ, tarjetas y resultado del diagnóstico).
+      import { track } from '../lib/curso/track';
+      document.addEventListener('click', (e) => {
+        const link = (e.target as Element | null)?.closest?.('[data-curso-ubicacion]');
+        if (link) track('curso_click', { ubicacion: link.getAttribute('data-curso-ubicacion') });
+      });
+    </script>
   </body>
 </html>
