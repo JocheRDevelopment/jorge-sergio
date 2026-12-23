@@ -8,6 +8,7 @@ import Historia from '../components/sections/Historia.astro';
 // import Testimonios from '../components/sections/Testimonios.astro';
 import FaqAccordion from '../components/sections/FaqAccordion.astro';
 import CalEmbed from '../components/cal/CalEmbed.astro';
+import PrivacyNotice from '../components/legal/PrivacyNotice.astro';
 import CursoVendedoresCTA from '../components/curso/CursoVendedoresCTA.astro';
 import { getFaqForPage, faqSchema } from '../lib/faq';
 
@@ -61,5 +62,6 @@ const description =
     </div>
 
     <CalEmbed theme="light" />
+    <PrivacyNotice verb="Al agendar" tone="dark" class="mt-4" />
   </section>
 </BaseLayout>

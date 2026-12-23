@@ -251,6 +251,12 @@ export default function SimuladorPPR({ foto }: Props) {
                 Abrir mi regalo
               </button>
               <small className="text-[13px] text-ink-700">Gratis, sin registro. Tus datos no salen de tu navegador.</small>
+              <small className="text-[13px] text-ink-700">
+                Al usar el simulador aceptas nuestro{' '}
+                <a href="/aviso-de-privacidad/" className="text-navy-700 underline underline-offset-2 hover:text-gold-500">
+                  Aviso de Privacidad
+                </a>.
+              </small>
             </div>
           </form>
         </div>

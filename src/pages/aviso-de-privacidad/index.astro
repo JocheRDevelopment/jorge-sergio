@@ -1,88 +1,179 @@
 ---
 import LegalLayout from '../../layouts/LegalLayout.astro';
 
-const title = 'Aviso de Privacidad';
-const description = 'Aviso de privacidad de Jorge Sergio Ramírez Lizárraga conforme a la LFPDPPP.';
+const title = 'Aviso de Privacidad | Jorge Sergio Ramírez · CMV';
+const description =
+  'Conoce cómo Jorge Sergio Ramírez Lizárraga (CMV) trata tus datos personales en jorgesergio.com, sus cursos y servicios, y cómo ejercer tus derechos ARCO.';
+
+const EMAIL = 'jsramirezcmv@gmail.com';
+const mailto = (subject?: string) =>
+  `mailto:${EMAIL}${subject ? `?subject=${encodeURIComponent(subject)}` : ''}`;
+
+const indice = [
+  { id: 'datos', label: '1. Datos personales que recabamos' },
+  { id: 'finalidades', label: '2. Finalidades del tratamiento de datos' },
+  { id: 'transferencias', label: '3. Transferencia de datos y uso de plataformas de terceros' },
+  { id: 'cookies', label: '4. Uso de Cookies y Píxeles de seguimiento' },
+  { id: 'arco', label: '5. Derechos ARCO y revocación del consentimiento' },
+  { id: 'cambios', label: '6. Cambios al Aviso de Privacidad' },
+  { id: 'contacto', label: 'Contacto del Responsable' },
+];
 ---
 
-<LegalLayout title={title} description={description}>
+<LegalLayout title={title} description={description} appendBrand={false}>
   <h1>Aviso de Privacidad</h1>
-  <p>
-    <em>
-      Última actualización: [fecha]. Este documento es una plantilla base conforme a la Ley Federal de Protección de
-      Datos Personales en Posesión de los Particulares (LFPDPPP) y requiere revisión legal antes de publicarse —
-      los campos entre corchetes deben completarse con la información real del responsable.
-    </em>
+  <p>Última actualización: <time datetime="2026-12-23">23 de diciembre de 2026</time></p>
+
+  <p class="not-prose" data-print-hide>
+    <button
+      type="button"
+      data-print-button
+      class="inline-flex min-h-[44px] items-center rounded-[3px] border-[1.5px] border-navy-700 px-5 text-[14.5px] font-semibold text-navy-700 hover:bg-navy-700 hover:text-bone-50"
+    >
+      Imprimir / guardar PDF
+    </button>
   </p>
 
-  <h2>1. Responsable del tratamiento de datos personales</h2>
+  <nav aria-labelledby="indice-titulo">
+    <p id="indice-titulo"><strong>Contenido</strong></p>
+    <ul>
+      {indice.map((item) => <li><a href={`#${item.id}`}>{item.label}</a></li>)}
+    </ul>
+  </nav>
+
   <p>
-    <strong>[Jorge Sergio Ramírez Lizárraga / razón social correspondiente]</strong>, con domicilio en [domicilio
-    fiscal completo], es responsable del uso y protección de sus datos personales conforme a este aviso de
-    privacidad. Para cualquier duda relacionada con este aviso, puede contactarnos en
-    <a href="mailto:contacto@jorgesergioramirez.com">contacto@jorgesergioramirez.com</a> [confirmar correo real].
+    En cumplimiento con la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP) y
+    su Reglamento vigente en los Estados Unidos Mexicanos, Jorge Sergio Ramírez Lizárraga, operando comercialmente
+    bajo la marca Consultorías en Mercadotecnia y Ventas (CMV) y el ecosistema CMV | Digital Academy 360 (en
+    adelante, "el Responsable"), con domicilio en Av. Constitución 2050 (Torre T.OP), Blvd. Hidalgo 35-117,
+    Monterrey, Nuevo León, México, y portal web jorgesergio.com, pone a su disposición el presente Aviso de
+    Privacidad.
   </p>
 
-  <h2>2. Datos personales que recabamos</h2>
-  <p>Al agendar una sesión a través de nuestro calendario en línea (Cal.com), recabamos:</p>
-  <ul>
-    <li>Nombre completo</li>
-    <li>Correo electrónico</li>
-    <li>Número telefónico (cuando se solicita para recordatorios por WhatsApp)</li>
-    <li>Respuestas a las preguntas de calificación previas a la sesión (ej. tamaño de tu equipo comercial, capacidad de ahorro estimada)</li>
-    <li>Datos de navegación y origen de la visita (parámetros UTM, páginas visitadas) para fines de atribución de marketing</li>
-  </ul>
-
-  <h2>3. Finalidades del tratamiento</h2>
-  <p>Sus datos personales se utilizan para las siguientes finalidades primarias:</p>
-  <ul>
-    <li>Agendar, confirmar y dar recordatorio de su sesión de Diagnóstico Comercial o Estrategia Patrimonial</li>
-    <li>Contactarlo antes o después de la sesión agendada</li>
-    <li>Dar seguimiento comercial a la relación derivada de la sesión</li>
-  </ul>
-  <p>De forma secundaria, y solo si usted no se opone, sus datos podrán usarse para:</p>
-  <ul>
-    <li>Enviarle contenido informativo relacionado con liderazgo comercial o planeación patrimonial</li>
-    <li>Medir el desempeño de nuestras campañas publicitarias</li>
-  </ul>
+  <h2 id="datos">1. Datos personales que recabamos</h2>
   <p>
-    Puede oponerse al uso secundario de sus datos enviando un correo a la dirección indicada en la sección 1, sin
-    que esto afecte la prestación del servicio agendado.
-  </p>
-
-  <h2>4. Transferencia de datos a terceros</h2>
-  <p>
-    Para operar el sistema de agendamiento automático 24/7, sus datos son procesados por los siguientes terceros
-    (encargados), bajo sus propias políticas de privacidad:
+    Para llevar a cabo las finalidades descritas en esta política, podremos recabar las siguientes categorías de
+    datos personales:
   </p>
   <ul>
-    <li><strong>Cal.com</strong> — plataforma de agendamiento, almacena nombre, correo y respuestas de calificación.</li>
-    <li><strong>[Zoom / Google Meet]</strong> — generación del enlace de videollamada.</li>
-    <li><strong>[Make / Zapier]</strong> — automatización de confirmaciones y recordatorios por correo/WhatsApp.</li>
-    <li><strong>[HubSpot / ActiveCampaign]</strong> — almacenamiento de contactos en CRM.</li>
-    <li><strong>Google Analytics (GA4), Meta Pixel, LinkedIn Insight Tag</strong> — medición de tráfico y conversiones publicitarias.</li>
+    <li>
+      <strong>Datos de identificación y contacto:</strong> nombre completo, correo electrónico, número telefónico /
+      WhatsApp, empresa, puesto o actividad profesional y ciudad de residencia.
+    </li>
+    <li>
+      <strong>Datos de facturación y pago (cuando aplique):</strong> información fiscal necesaria para emitir
+      comprobantes. Los datos bancarios o de tarjetas de crédito/débito son procesados directamente por plataformas
+      de pago seguras de terceros (como Hotmart) y no se almacenan en nuestros servidores.
+    </li>
+    <li>
+      <strong>Datos de navegación y uso:</strong> dirección IP, tipo de navegador, dispositivo, páginas visitadas,
+      eventos de interacción y cookies mediante herramientas de analítica y publicidad (como TikTok Pixel, Meta
+      Pixel y Google Analytics).
+    </li>
   </ul>
-  <p>No vendemos ni rentamos sus datos personales a terceros bajo ninguna circunstancia.</p>
 
-  <h2>5. Derechos ARCO</h2>
+  <h2 id="finalidades">2. Finalidades del tratamiento de datos</h2>
   <p>
-    Usted tiene derecho a Acceder, Rectificar, Cancelar u Oponerse (derechos ARCO) al tratamiento de sus datos
-    personales, así como a revocar el consentimiento que nos haya otorgado. Para ejercer estos derechos, envíe una
-    solicitud a <a href="mailto:contacto@jorgesergioramirez.com">contacto@jorgesergioramirez.com</a> [confirmar
-    correo real] indicando su nombre completo y el derecho que desea ejercer. Responderemos en un plazo máximo de
-    20 días hábiles conforme a la LFPDPPP.
+    Los datos personales que recabamos serán utilizados para las siguientes finalidades primarias (necesarias para
+    el servicio que usted solicita):
+  </p>
+  <ul>
+    <li>
+      Proveer acceso a cursos en línea, programas de capacitación, sesiones de coaching comercial y herramientas
+      digitales (como Vendes o te venden y Nexo CMV).
+    </li>
+    <li>
+      Gestionar registros, compras, soporte técnico y atención al cliente a través de correo electrónico o WhatsApp.
+    </li>
+    <li>Dar cumplimiento a obligaciones legales, fiscales y contractuales.</li>
+  </ul>
+  <p>De manera adicional, utilizaremos su información para las siguientes finalidades secundarias:</p>
+  <ul>
+    <li>
+      Enviar comunicaciones comerciales, boletines, invitaciones a talleres, promociones y contenido de valor
+      relacionado con desarrollo comercial y liderazgo.
+    </li>
+    <li>
+      Realizar campañas de publicidad personalizada y remarketing en plataformas digitales (TikTok, Facebook,
+      Instagram, Google y YouTube).
+    </li>
+    <li>
+      Analizar estadísticas de navegación y rendimiento de nuestros embudos y páginas web para mejorar la
+      experiencia del usuario.
+    </li>
+  </ul>
+  <p>
+    Si usted no desea que sus datos sean tratados para las finalidades secundarias, puede manifestarlo en cualquier
+    momento enviando un correo a <a href={mailto('Negativa a finalidades secundarias')}>{EMAIL}</a> con el asunto
+    "Negativa a finalidades secundarias".
   </p>
 
-  <h2>6. Uso de cookies y tecnologías de rastreo</h2>
+  <h2 id="transferencias">3. Transferencia de datos y uso de plataformas de terceros</h2>
   <p>
-    Este sitio utiliza cookies y tecnologías similares (Google Analytics, Meta Pixel, LinkedIn Insight Tag) para
-    analizar el uso del sitio y medir el desempeño de campañas publicitarias. Puede deshabilitar las cookies desde
-    la configuración de su navegador; algunas funciones del sitio podrían verse limitadas.
+    Para operar nuestros servicios y embudos digitales, sus datos pueden ser tratados por proveedores tecnológicos y
+    procesadores de datos que actúan en nuestro nombre bajo sus propios estándares de seguridad y privacidad,
+    incluyendo:
+  </p>
+  <ul>
+    <li>Hotmart (procesamiento de pagos, facturación y entrega de cursos).</li>
+    <li>
+      Systeme.io y Savia / Miniexperts (alojamiento de páginas, embudos, automatización de correo y asistentes
+      virtuales).
+    </li>
+    <li>
+      Meta Platforms, Inc. (Facebook/Instagram), TikTok Inc. y Google LLC (medición de conversiones, píxeles y
+      analítica publicitaria).
+    </li>
+  </ul>
+  <p>No vendemos ni rentamos sus datos personales a terceros.</p>
+
+  <h2 id="cookies">4. Uso de Cookies y Píxeles de seguimiento</h2>
+  <p>
+    El sitio jorgesergio.com y sus subdominios (como ventas.jorgesergio.com) utilizan cookies, píxeles (incluyendo
+    el píxel de TikTok y el píxel de Meta) y tecnologías similares para recordar sus preferencias, medir la
+    efectividad de nuestras campañas publicitarias y mostrarle anuncios relevantes. Usted puede deshabilitar o
+    eliminar las cookies en cualquier momento desde la configuración de su navegador web.
   </p>
 
-  <h2>7. Cambios al aviso de privacidad</h2>
+  <h2 id="arco">5. Derechos ARCO y revocación del consentimiento</h2>
   <p>
-    Nos reservamos el derecho de actualizar este aviso de privacidad. Cualquier cambio será publicado en esta misma
-    página con la fecha de última actualización correspondiente.
+    Usted tiene derecho a Acceder, Rectificar, Cancelar u Oponerse al tratamiento de sus datos personales (Derechos
+    ARCO), así como a revocar el consentimiento que nos haya otorgado.
   </p>
+  <p>
+    Para ejercer cualquiera de estos derechos, envíe una solicitud al correo
+    <a href={mailto('Solicitud de derechos ARCO')}>{EMAIL}</a> incluyendo:
+  </p>
+  <ul>
+    <li>Nombre completo y correo electrónico asociado a su registro.</li>
+    <li>
+      Descripción clara y precisa de los datos sobre los que busca ejercer algún derecho ARCO o revocación.
+    </li>
+    <li>Documento que acredite su identidad (o la representación legal correspondiente).</li>
+  </ul>
+  <p>
+    Daremos respuesta a su solicitud en un plazo máximo de 20 días hábiles contados desde la fecha de recepción.
+  </p>
+
+  <h2 id="cambios">6. Cambios al Aviso de Privacidad</h2>
+  <p>
+    Nos reservamos el derecho de efectuar en cualquier momento modificaciones o actualizaciones al presente Aviso de
+    Privacidad para atender novedades legislativas, políticas internas o nuevos requerimientos para la prestación de
+    nuestros servicios. Cualquier cambio será publicado directamente en jorgesergio.com.
+  </p>
+
+  <h2 id="contacto">Contacto del Responsable</h2>
+  <p>Jorge Sergio Ramírez Lizárraga — Consultorías en Mercadotecnia y Ventas (CMV)</p>
+  <ul>
+    <li>Correo electrónico: <a href={mailto()}>{EMAIL}</a></li>
+    <li>
+      Teléfono / WhatsApp: <a href="tel:+528122022028">+52 81 2202 2028</a>
+      (<a href="https://wa.me/528122022028" rel="noopener">escribir por WhatsApp</a>)
+    </li>
+    <li>Sitio web: <a href="/">jorgesergio.com</a></li>
+  </ul>
 </LegalLayout>
+
+<script>
+  document.querySelector('[data-print-button]')?.addEventListener('click', () => window.print());
+</script>
