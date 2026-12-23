@@ -1,0 +1,29 @@
+---
+// Línea de consentimiento junto a cada punto que recaba datos personales.
+interface Props {
+  /** Inicio de la frase, p. ej. "Al agendar" o "Al enviar". */
+  verb: string;
+  /** Superficie sobre la que se muestra (para mantener contraste AA). */
+  tone?: 'dark' | 'light';
+  class?: string;
+}
+
+const { verb, tone = 'light', class: className = '' } = Astro.props;
+---
+
+<p
+  class:list={[
+    'relative z-10 mx-auto max-w-[1160px] px-1 text-center text-[13px] leading-[1.5]',
+    tone === 'dark' ? 'text-slate-400' : 'text-ink-700',
+    className,
+  ]}
+>
+  {verb} aceptas nuestro{' '}
+  <a
+    href="/aviso-de-privacidad/"
+    class:list={[
+      'underline underline-offset-2',
+      tone === 'dark' ? 'text-gold-300 hover:text-bone-50' : 'text-navy-700 hover:text-gold-500',
+    ]}
+  >Aviso de Privacidad</a>.
+</p>
